@@ -823,6 +823,7 @@ h2 em {
   margin-bottom: 27px;
   font-size: clamp(27px, 3vw, 36px);
   font-weight: 600;
+  scroll-margin-top: 108px;
 }
 
 .step-hint {
@@ -1752,6 +1753,13 @@ h2 em {
     background: var(--whatsapp);
     box-shadow: 0 16px 38px rgba(18, 99, 84, 0.34);
     font-weight: 900;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .mobile-whatsapp.is-context-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(calc(100% + 20px));
   }
 
   .mobile-whatsapp svg {

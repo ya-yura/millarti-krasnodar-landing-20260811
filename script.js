@@ -14,7 +14,7 @@
 
   const state = {
     furniture: "",
-    room: "",
+    direction: "",
     materials: []
   };
 
@@ -22,21 +22,21 @@
 
   const fallbackState = {
     furniture: "Нужна консультация",
-    room: "Уточню в чате",
+    direction: "Нужна помощь с вариантом",
     materials: ["Пока ничего, нужна консультация"]
   };
 
   const buildMessage = (source = state) => {
     const furniture = source.furniture || fallbackState.furniture;
-    const room = source.room || fallbackState.room;
+    const direction = source.direction || fallbackState.direction;
     const materials = source.materials.length ? source.materials.join(", ") : fallbackState.materials[0];
 
     return [
-      "Здравствуйте! Хочу рассчитать мебель в Millarti.",
+      "Здравствуйте! Хочу обсудить проект мебели в Millarti",
       "",
       `Тип мебели: ${furniture}`,
-      `Помещение: ${room}`,
-      `Что могу отправить: ${materials}`,
+      `Визуальное направление: ${direction}`,
+      `Доступные материалы: ${materials}`,
       "",
       "Фото, эскиз или размеры пришлю в этом чате."
     ].join("\n");
@@ -54,7 +54,7 @@
   const updateSummary = () => {
     const summaryValues = {
       furniture: state.furniture || fallbackState.furniture,
-      room: state.room || fallbackState.room,
+      direction: state.direction || fallbackState.direction,
       materials: state.materials.length ? state.materials.join(", ") : fallbackState.materials[0]
     };
 
@@ -69,7 +69,7 @@
 
   const stepIsValid = (step) => {
     if (step === 1) return Boolean(state.furniture);
-    if (step === 2) return Boolean(state.room);
+    if (step === 2) return Boolean(state.direction);
     if (step === 3) return state.materials.length > 0;
     return true;
   };
@@ -111,6 +111,10 @@
       if (heading) {
         heading.setAttribute("tabindex", "-1");
         heading.focus({ preventScroll: true });
+        heading.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start"
+        });
       }
     }
   };
@@ -179,6 +183,23 @@
       }, 550);
     });
   });
+
+  if (mobileWhatsapp && "IntersectionObserver" in window) {
+    const visibleCtaBlockers = new Set();
+    const ctaBlockerObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          visibleCtaBlockers.add(entry.target);
+        } else {
+          visibleCtaBlockers.delete(entry.target);
+        }
+      });
+      mobileWhatsapp.classList.toggle("is-context-hidden", visibleCtaBlockers.size > 0);
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(".hero, .calculator-section, .directions-section, .final-cta, .site-footer")
+      .forEach((section) => ctaBlockerObserver.observe(section));
+  }
 
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {

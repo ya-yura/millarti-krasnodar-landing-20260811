@@ -13,9 +13,11 @@ const requiredContent = [
   "5,0",
   "63 отзыва",
   "300 фотографий работ",
-  "Отправить данные в WhatsApp",
+  "Какой результат вам ближе?",
+  "Что можно прислать?",
+  "Обсудить проект в WhatsApp",
   "+7 (962) 879-00-06",
-  "+7 (928) 418-24-06",
+  "+7 (928) 418-23-61",
   "Краснодар, улица КИМ, 166"
 ];
 
@@ -46,6 +48,23 @@ if (!script.includes("encodeURIComponent(buildMessage")) {
 
 if (!script.includes("https://wa.me/79628790006?text=")) {
   errors.push("Expected WhatsApp endpoint is missing");
+}
+
+if (!script.includes("Здравствуйте! Хочу обсудить проект мебели в Millarti")) {
+  errors.push("Expected WhatsApp introduction is missing");
+}
+
+if (!html.includes('content="https://ya-yura.github.io/millarti-krasnodar-landing-20260811/assets/images/hero-kitchen.webp"')) {
+  errors.push("og:image must use the absolute GitHub Pages URL");
+}
+
+if (!html.includes('href="tel:+79284182361"') || !html.includes('data-group="direction"')) {
+  errors.push("Correct secondary phone or visual direction step is missing");
+}
+
+const forbiddenValues = ["+7 (928) 418-24-06", "+79284182406", 'data-group="room"', "Помещение:"];
+for (const value of forbiddenValues) {
+  if (html.includes(value) || script.includes(value)) errors.push(`Outdated value remains: ${value}`);
 }
 
 if (/\b(?:TODO|TBD|Lorem ipsum|undefined)\b/i.test(html)) {
