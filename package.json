@@ -1,0 +1,11 @@
+{
+  "name": "millarti-krasnodar-landing-20260811",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Конверсионный лендинг Millarti с расчётом проекта через WhatsApp",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check script.js && node scripts/verify.mjs",
+    "serve": "npx --yes serve ."
+  }
+}

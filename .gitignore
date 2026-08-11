@@ -1,0 +1,9 @@
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+assets/source/
+assets/fonts/*.ttf
+lighthouse-report.json
+.lighthouse-temp/
